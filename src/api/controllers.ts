@@ -3,7 +3,7 @@ import { idempotencyService } from '../core/idempotency.js';
 import { publishNotification } from '../core/publisher.js';
 
 export async function dispatchNotificationController(req: Request, res: Response) {
-  const { idempotencyKey, payloadHash } = req;
+  const idempotencyKey = res.locals.idempotencyKey as string;
   const { channel, recipient, content } = req.body;
 
   // Basic payload validation (if validation fails, release the lock so client can fix it)
@@ -32,7 +32,6 @@ export async function dispatchNotificationController(req: Request, res: Response
 
     await idempotencyService.markQueued(
       idempotencyKey,
-      payloadHash,
       202,
       responseBody
     );

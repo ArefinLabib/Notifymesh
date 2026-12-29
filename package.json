@@ -15,16 +15,21 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@types/pg": "^8.23.1",
     "amqplib": "^2.2.0",
     "dotenv": "^18.0.7",
     "express": "^5.3.0",
     "ioredis": "^6.0.0",
-    "typescript": "^7.0.2"
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "typescript": "^7.0.2",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@types/supertest": "^7.2.1",
+    "@types/uuid": "^10.0.0",
     "supertest": "^7.3.1",
     "tsx": "^4.23.15",
     "vitest": "^5.0.5"

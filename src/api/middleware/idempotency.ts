@@ -1,17 +1,6 @@
+import { validate as isValidUUID } from 'uuid';
 import { Request, Response, NextFunction } from 'express';
 import { idempotencyService } from '../../core/idempotency.js';
-
-const UUID_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-declare global {
-  namespace Express {
-    interface Request {
-      idempotencyKey: string;
-      payloadHash: string;
-    }
-  }
-}
 
 export function idempotencyGatekeeper() {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -24,7 +13,7 @@ export function idempotencyGatekeeper() {
       });
     }
 
-    if (!UUID_REGEX.test(idempotencyKey)) {
+    if (!isValidUUID(idempotencyKey)) {
       return res.status(400).json({
         error: 'Bad Request',
         message: 'Idempotency-Key must be a valid UUID.',
@@ -58,9 +47,7 @@ export function idempotencyGatekeeper() {
         return res.status(record.statusCode || 202).json(record.responseBody);
       }
 
-      // Attach metadata to request and pass to controller if its a new key
-      req.idempotencyKey = idempotencyKey;
-      req.payloadHash = payloadHash;
+      res.locals.idempotencyKey = idempotencyKey;
       next();
     } catch (err) {
       // Fail closed so Redis outages cannot cause duplicate sends during retry storms

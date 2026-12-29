@@ -18,7 +18,7 @@ export function notifyMeshRateLimiter() {
 
     try {
       // 1. Evaluate Global Limit first to protect infrastructure
-      const [globalAllowed, globalRemaining] = await redis.consumeToken(
+      const [globalAllowed] = await redis.consumeToken(
         globalKey,
         GLOBAL_LIMIT.capacity,
         GLOBAL_LIMIT.refillRatePerSec / 1000,

@@ -67,7 +67,6 @@ export class IdempotencyService {
    */
   public async markQueued(
     idempotencyKey: string,
-    payloadHash: string,
     statusCode: number,
     responseBody: Record<string, unknown>
   ): Promise<void> {
@@ -76,9 +75,11 @@ export class IdempotencyService {
 
     let status: IdempotencyStatus = 'QUEUED';
     let error: string | undefined;
+    let payloadHash = '';
 
     if (existingRaw) {
       const existing = JSON.parse(existingRaw) as IdempotencyRecord;
+      payloadHash = existing.payloadHash;
       if (existing.status === 'DISPATCHED' || existing.status === 'FAILED') {
         status = existing.status;
         error = existing.error;
