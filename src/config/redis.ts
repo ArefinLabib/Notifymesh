@@ -40,7 +40,6 @@ redis.defineCommand('consumeToken', {
 });
 
 redis.on('connect', () => {
-  console.log('Connected to Redis successfully');
 });
 
 redis.on('error', (err) => {

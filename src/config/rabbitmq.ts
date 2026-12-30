@@ -73,7 +73,6 @@ export async function initRabbitMQ(): Promise<{
     MQ_TOPOLOGY.ROUTING_KEYS.RETRY
   );
 
-  console.log('[RabbitMQ] Topology initialized (2 Exchanges, 3 Queues)');
   return { connection, channel: confirmChannel! };
 }
 
