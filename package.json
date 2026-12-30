@@ -4,8 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "dev:api": "tsx watch src/entrypoints/api.ts",
+    "dev:fanout": "tsx watch src/entrypoints/fanout.ts",
+    "dev:delivery": "tsx watch src/entrypoints/delivery.ts",
+    "start:api": "node dist/entrypoints/api.js",
+    "start:fanout": "node dist/entrypoints/fanout.js",
+    "start:delivery": "node dist/entrypoints/delivery.js",
     "build": "tsc",
     "check": "tsc --noEmit",
     "test": "vitest run"
